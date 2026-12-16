@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Персональный планировщик питания — Демо</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 700px; margin: 30px auto; padding: 0 15px; }
+  h1 { font-size: 22px; }
+  input, select, button { padding: 6px; margin: 4px; }
+  .result { background: #e8f5e9; padding: 12px; border-radius: 6px; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+  th, td { border: 1px solid #ccc; padding: 6px; text-align: left; font-size: 14px; }
+  th { background: #f0f0f0; }
+</style>
+</head>
+<body>
+<h1>Персональный планировщик питания</h1>
+
+<h2>1. Параметры пользователя</h2>
+<label>Вес (кг): <input type="number" id="weight" value="70"></label><br>
+<label>Рост (см): <input type="number" id="height" value="175"></label><br>
+<label>Возраст: <input type="number" id="age" value="25"></label><br>
+<label>Пол:
+  <select id="gender">
+    <option value="male">Мужской</option>
+    <option value="female">Женский</option>
+  </select>
+</label><br>
+<label>Активность:
+  <select id="activity">
+    <option value="1.2">Минимальная</option>
+    <option value="1.375">Низкая</option>
+    <option value="1.55">Средняя</option>
+    <option value="1.725">Высокая</option>
+  </select>
+</label><br>
+<button onclick="calculate()">Рассчитать норму</button>
+
+<div class="result" id="result"></div>
+
+<h2>2. Справочник продуктов (демо)</h2>
+<table>
+  <tr><th>Продукт</th><th>Ккал/100г</th><th>Белки</th><th>Жиры</th><th>Углеводы</th></tr>
+  <tr><td>Куриная грудка</td><td>165</td><td>31</td><td>3.6</td><td>0</td></tr>
+  <tr><td>Рис отварной</td><td>130</td><td>2.7</td><td>0.3</td><td>28</td></tr>
+  <tr><td>Яблоко</td><td>52</td><td>0.3</td><td>0.2</td><td>14</td></tr>
+  <tr><td>Творог 5%</td><td>121</td><td>17</td><td>5</td><td>3</td></tr>
+  <tr><td>Овсянка</td><td>88</td><td>3</td><td>1.5</td><td>15</td></tr>
+</table>
+
+<script>
+function calculate() {
+  const w = parseFloat(document.getElementById('weight').value);
+  const h = parseFloat(document.getElementById('height').value);
+  const a = parseFloat(document.getElementById('age').value);
+  const g = document.getElementById('gender').value;
+  const act = parseFloat(document.getElementById('activity').value);
+
+  let bmr = (g === 'male')
+    ? 10 * w + 6.25 * h - 5 * a + 5
+    : 10 * w + 6.25 * h - 5 * a - 161;
+
+  const tdee = bmr * act;
+  document.getElementById('result').innerHTML =
+    `<b>Суточная норма:</b> ${Math.round(tdee)} ккал<br>
+     <b>Белки:</b> ${Math.round(tdee * 0.3 / 4)} г<br>
+     <b>Жиры:</b> ${Math.round(tdee * 0.3 / 9)} г<br>
+     <b>Углеводы:</b> ${Math.round(tdee * 0.4 / 4)} г`;
+}
+</script>
+</body>
+</html>
